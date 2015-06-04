@@ -6,7 +6,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        1.2
-Release:        7.7%{?dist}
+Release:        7.10%{?dist}
 Summary:        Plexus Components POM
 BuildArch:      noarch
 License:        ASL 2.0
@@ -14,7 +14,7 @@ URL:            http://plexus.codehaus.org/%{short_name}
 Source0:        http://repo.maven.apache.org/maven2/org/codehaus/plexus/%{short_name}/%{version}/%{short_name}-%{version}.pom
 Source1:        http://www.apache.org/licenses/LICENSE-2.0.txt
 
-BuildRequires:  %{?scl_prefix}maven-local
+BuildRequires:  %{?scl_prefix_java_common}maven-local
 BuildRequires:  %{?scl_prefix}plexus-pom
 BuildRequires:  %{?scl_prefix}plexus-containers-component-metadata
 
@@ -43,9 +43,19 @@ set -e -x
 %{?scl:EOF}
 
 %files -f .mfiles
+%dir %{_mavenpomdir}/%{pkg_name}
 %doc LICENSE
 
 %changelog
+* Thu Jan 15 2015 Michal Srb <msrb@redhat.com> - 1.2-7.10
+- Fix directory ownership
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 1.2-7.9
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 1.2-7.8
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.2-7.7
 - Mass rebuild 2014-05-26
 
